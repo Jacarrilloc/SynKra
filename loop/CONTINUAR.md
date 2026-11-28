@@ -2,7 +2,7 @@
 
 > Pega este archivo completo al abrir una sesión nueva. Responde en español.
 > Lo mantiene al día el orquestador después de cada hito (ver «Puntos de continuidad»).
-> **14:16 UTC: David retoma; codificador de U09-E fase 3 en vuelo desde `311c6ae`.** Antes: **PAUSA 2026-11-28 13:11 UTC (08:11 en Bogotá), sesión de David** (`/home/casdav/Projects/Master/SynKra`, x86_64). David pidió pausar para terminar desde la universidad. **No hay ningún agente corriendo.** Todo está en GitHub.
+> **14:16 UTC: David retoma; U09-E fase 3 terminada en `d7dd453`; CA-2 enmendado (hash `e66101d`); **revisor `sonnet` ronda 1 en vuelo**. Después: fusión, cierre de U09 y reinstalar `kind-synkra` desde `~/Projects/Master/SynKra` con `main` (pedido de David, 14:17 UTC).** Antes: **PAUSA 2026-11-28 13:11 UTC (08:11 en Bogotá), sesión de David** (`/home/casdav/Projects/Master/SynKra`, x86_64). David pidió pausar para terminar desde la universidad. **No hay ningún agente corriendo.** Todo está en GitHub.
 > Antes (05:21 UTC) David retomó tras la sesión de Julian y siguió en su máquina.
 > **Punto de retomar:** el commit de este archivo en `orq/U05-U02-tareas` (`git log -1 --format=%h -- loop/CONTINUAR.md`).
 

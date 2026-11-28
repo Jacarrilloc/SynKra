@@ -1166,3 +1166,7 @@ Se despacha el codificador de la ronda 2.
 **Input del usuario:** "Solo a modo de conetxto generre unos conados para la sustentación, ahora creo que podemos proseguir, dime si necesitas algo por mi parte" (adjunto `COMANDOS-SUSTENTACION.md`, solo contexto).
 
 **Acción del orquestador:** se retoma U09-E fase 3 con el mismo codificador desde `311c6ae`. La máquina se reinició: `kind-synkra` está arriba y `fs.inotify` volvió a 128 (la fase 3 no usa el clúster).
+
+## 2026-11-28T14:18Z: enmienda del CA-2 de U09-E
+
+**Acción del orquestador:** el codificador terminó la fase 3 de U09-E en `d7dd453`. El CA-2 esperaba `ana` como creador de D1, pero en el recorrido real (fase 2) el responsable preparó D1 sin escribir `ana`, y quedó `anonimo`. Cambiar el criterio es del orquestador: el esperado pasa a `anonimo` en D1, que es lo que ocurrió y está anotado como desviación 14 del resumen. Nuevo hash: `e66101d7b15c0d5a341b5ed5ccc4596139716246`.
