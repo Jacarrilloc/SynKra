@@ -1,0 +1,14 @@
+$ grep -cE ... GUIA.md
+0
+$ grep -n "^## " GUIA.md
+13:## Requisitos
+55:## Instalar
+116:## Comprobar el límite
+147:## Entrar
+182:## Usar cada función
+602:## Usar el front
+641:## El recorrido completo
+665:## Errores comunes
+724:## Desinstalar
+$ grep -cE David|Julian|casdav|/home/
+0

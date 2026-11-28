@@ -1,0 +1,51 @@
+ok Vista general
+ok Catálogo
+ok Desplegar
+ok Detalle
+ok País
+ok Core
+ok Versión
+ok Imagen
+ok Plugins activos
+ok Clúster
+ok Concuerda
+ok Último despliegue
+ok Leído
+ok Vacío
+ok Core compatible
+ok Etiquetas
+ok sha256
+ok Tamaño (bytes)
+ok Subir un plugin
+ok Archivo JAR
+ok Subir
+ok Despliegue
+ok Origen
+ok Estado
+ok Versión del core
+ok Creado por
+ok Confirmado por
+ok Confirmado
+ok Actualizar
+ok Volver a este
+ok Usuario
+ok Plugins
+ok Filtrar
+ok Verificación
+ok Aceptado
+ok Motivos
+ok Alternativas
+ok Preparar plan
+ok Confirmar
+ok Volver al despliegue #
+ok Preparar la vuelta
+ok Confirmar la vuelta
+ok Cancelar
+ok Ver el despliegue #
+ok Tipo
+ok Listo
+ok Fallido
+ok APROBADA
+ok RECHAZADA
+ok VERSION_INCOMPATIBLE
+ok Reversión

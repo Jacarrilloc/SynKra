@@ -8,7 +8,7 @@ Cómo leerla:
 - Los comandos de cada sección dependen de los anteriores (usan variables de la terminal): ábrela una vez y ve en orden, sin cerrarla.
 - Todo se corre desde la raíz del repositorio. En las salidas, la carpeta personal de la máquina de la corrida aparece escrita como `$HOME` (y el repositorio estaba en `$HOME/Projects/Master/wt-m6r-U08-E`); en tu pantalla verás tus propias rutas.
 - Lo único que se instala es un clúster `kind` local llamado `synkra`. SynKra nunca toca tu `~/.kube/config` ni otros clústeres: usa su propio kubeconfig en `.kube/kind-synkra.yaml`.
-- El front (Blazor) todavía no se despliega en `kind`: su manifiesto es la tarea U09-D, pendiente. Hoy se entra por la API REST. El script `scripts/dotnet-docker.sh` solo corre `dotnet` dentro de la imagen oficial del SDK (lo usan las pruebas del front, tarea U09-A); esta guía no documenta cómo arrancar el front porque ninguna tarea lo documenta todavía.
+- El front (Blazor) se despliega junto con el resto en `kind` y se abre en `https://synkra.local/`; cómo usarlo está en la sección «Usar el front». Las demás secciones usan la API REST. El script `scripts/dotnet-docker.sh` solo corre `dotnet` dentro de la imagen oficial del SDK (lo usan las pruebas del front); no hace falta para usar el front.
 
 ## Requisitos
 
@@ -177,7 +177,7 @@ Si prefieres el navegador o Postman sin `--resolve`, agrega esta línea a `/etc/
 127.0.0.1 synkra.local
 ```
 
-El navegador avisará del certificado autofirmado. Con la API no hay página: abre `https://synkra.local/actuator/health`. La ruta `/` del front aún no existe (pendiente de U09-D).
+El navegador avisará del certificado autofirmado. Para comprobar la API abre `https://synkra.local/actuator/health`; la página `https://synkra.local/` es el front (ver «Usar el front»).
 
 ## Usar cada función
 
@@ -598,6 +598,45 @@ synkra-core-846b8569bf-tgh88   1/1     Running   0          3m26s
 ```
 
 El historial termina con la reversión `listo`, el despliegue `fallido` y los anteriores. Los pods del core quedan `Running` y sin caídas, con los plugins del segundo despliegue.
+
+## Usar el front
+
+El front es una página web para mirar lo que hay desplegado y desplegar sin escribir comandos. Está en `https://synkra.local/` y habla con la misma API de las secciones anteriores. Esta sección es un resumen; el recorrido paso a paso, con lo que debe verse y el log de cada paso, está en `bitacoras/U09-E-evidencia/recorrido.md`, y lo que vio la corrida real, en `aidlc-docs/construction/U09-front/code/evidencia/recorrido/` (un `paso-NN-*.txt` por paso). Qué expone el front por dentro: `aidlc-docs/construction/U09-front/code/summary.md`.
+
+### Abrirlo en el navegador
+
+1. Haz que `synkra.local` apunte a tu máquina. Añade esta línea a `/etc/hosts` (necesita `sudo`) y quítala cuando termines:
+
+   ```
+   127.0.0.1 synkra.local
+   ```
+
+   Si prefieres no tocar `/etc/hosts`, abre Chromium con `--host-resolver-rules="MAP synkra.local 127.0.0.1"`.
+2. Haz que el navegador acepte el certificado, que es autofirmado y está en `.tls/tls.crt`. O lo importas como autoridad de confianza (Configuración de certificados del navegador), o abres `https://synkra.local`, pulsas «Avanzado» y «Continuar a synkra.local (no seguro)». Nunca pegues ni compartas `.tls/tls.key`. Los pasos por navegador están en la sección 2 de `bitacoras/U09-E-evidencia/recorrido.md`.
+3. Abre `https://synkra.local/`. Debe aparecer la pantalla «Vista general».
+
+El menú de arriba tiene tres entradas: «Vista general», «Catálogo» y «Desplegar».
+
+### Qué hay en cada pantalla
+
+- **Vista general** (`/`). Una tabla con un renglón por país, con las columnas País, Core, Versión, Imagen, Plugins activos, Clúster, Concuerda y Último despliegue. «Clúster» dice `Leído` si SynKra pudo leer el clúster y `Vacío` si el país no tiene nada desplegado. «Concuerda» dice `Sí` o `No` según lo que SynKra registró coincida o no con lo que hay en el clúster. Al pulsar el nombre de un país se abre su historial de despliegues.
+- **Catálogo** (`/catalogo`). Cada core con sus versiones (columnas Versión e Imagen) y sus plugins (Plugin, Versión, Core compatible, Etiquetas, sha256 y Tamaño (bytes)). Cada core trae el enlace «Subir un plugin», que pide el «Archivo JAR» y, si quieres, las «Etiquetas» en JSON; se envía con el botón «Subir».
+- **Detalle** (`/despliegues/<número>` y `/paises/<país>`). Muestra un despliegue (Despliegue, País, Tipo, Origen, Estado, Core, Versión del core, Imagen, Creado por, Confirmado por, Confirmado) o el historial de un país. El botón «Actualizar» vuelve a leer: úsalo mientras el estado cambia hasta `Listo` o `Fallido`, que puede tardar un par de minutos. En el historial cada renglón trae el enlace «Volver a este».
+- **Desplegar** (`/desplegar`). Eliges País, Core y «Versión del core», escribes el «Usuario» (opcional), y en «Plugins» filtras con una expresión `clave=valor` (por ejemplo `pais=pe`) y el botón «Filtrar», y marcas los plugins que quieres. La tabla «Verificación» dice, por plugin, si es «Aceptado» y, si no, sus «Motivos» y «Alternativas». El botón «Preparar plan» crea el plan y «Confirmar» lo ejecuta. Mientras la verificación diga `RECHAZADA`, los dos botones quedan deshabilitados: nada llega al clúster. El campo «Usuario» solo se registra al salir de él (Tab, Enter o clic fuera), antes de pulsar el botón.
+- **Volver atrás** (`/despliegues/<número>/volver`, se llega con «Volver a este»). Muestra el título «Volver al despliegue #N». Con «Preparar la vuelta» se crea el plan de reversión y con «Confirmar la vuelta» se ejecuta; «Cancelar» regresa al despliegue sin cambiar nada. Al terminar aparece «Ver el despliegue #N» con el número del nuevo despliegue.
+
+### El recorrido en pocos pasos
+
+Los usuarios son texto libre: en el recorrido real `ana` prepara y `luis` confirma. Los números de despliegue (#N) los muestra la pantalla y cambian de una corrida a otra.
+
+1. En «Vista general» mira cada país y si «Concuerda».
+2. En «Catálogo» mira qué cores y plugins hay, y a qué core es compatible cada plugin.
+3. En «Desplegar» elige país, core y versión, filtra los plugins con `pais=<país>` y marca uno. Si la verificación dice `APROBADA`, escribe tu usuario, pulsa «Preparar plan», cambia el usuario al de quien confirma y pulsa «Confirmar». Luego pulsa «Ver el despliegue #N».
+4. En el detalle pulsa «Actualizar» hasta que el estado sea `Listo`. En «Vista general» el país debe mostrar «Concuerda» `Sí`.
+5. Si eliges un plugin cuyo core compatible no coincide, la verificación dice `RECHAZADA` con el motivo `VERSION_INCOMPATIBLE` y no puedes seguir (paso 7 del recorrido).
+6. Si un despliegue queda `Fallido`, «Vista general» muestra «Concuerda» `No`. Abre el historial del país, pulsa «Volver a este» en el despliegue bueno, y usa «Preparar la vuelta» y «Confirmar la vuelta» (pasos 9 a 11 del recorrido). El historial termina con la reversión `Listo`, el despliegue `Fallido` y el anterior `Listo`.
+
+Al terminar, quita la línea de `/etc/hosts` y, si importaste el certificado, bórralo del navegador.
 
 ## El recorrido completo
 
