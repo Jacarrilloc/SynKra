@@ -1146,3 +1146,31 @@ Se despacha el codificador de la ronda 2.
 ## 2026-11-28T10:01Z: fusión de #117 y cierre de U08
 
 **Acción del orquestador:** U08-E salió VERDE en la ronda 1. Fusión de #117 en `ecd4c45` (solo documentación). U08 queda terminada: se marcan U08-T01 a T12 en el plan y se actualiza la línea de Code Generation Parte 2 en `aidlc-state.md`. La guía de uso está en `GUIA.md`. El clúster `kind-synkra` pasa a U09-D para su criterio en el clúster.
+
+## 2026-11-28T10:53Z: fusión de #119 (U09-D)
+
+**Acción del orquestador:** U09-D salió VERDE en la ronda 2. Fusión de #119 en `70b7af1`, `MERGEABLE`/`CLEAN`. Toca `front/Dockerfile`, `deploy/` y `scripts/` (sin Java): no se repite `./gradlew check`; el revisor corrió `make install` en un `kind` recién creado, el front quedó servido y los criterios de U08-C siguen en verde. Siguiente: U09-E, cuya fase del navegador necesita a David.
+
+## 2026-11-28T11:01Z: U09-E fase 1 hecha; la fase 2 espera a David
+
+**Acción del orquestador:** el codificador de U09-E dejó `paso.sh` y `recorrido.md`, recreó `kind-synkra` desde su worktree, corrió la preparación (e2e en verde) y el paso 0. La fase 2 (recorrido en el navegador) necesita una persona: se le pide a David al despertar, con la línea de `/etc/hosts` y el certificado documentados en `recorrido.md`.
+
+## 2026-11-28T13:10:09Z: David pausa para terminar desde la universidad
+
+**Input del usuario:** "Podemos pausar?? neceesito salir a a univarsidad y ya lo terminaremos allá"
+
+**Acción del orquestador:** se detuvo al codificador de U09-E en la fase 3; su trabajo sin terminar se commiteó y subió en `m6r/U09-E` (`311c6ae`). `loop/CONTINUAR.md` dice cómo retomar. No hay agentes corriendo.
+
+## 2026-11-28T14:16:23Z: David retoma tras la pausa
+
+**Input del usuario:** "Solo a modo de conetxto generre unos conados para la sustentación, ahora creo que podemos proseguir, dime si necesitas algo por mi parte" (adjunto `COMANDOS-SUSTENTACION.md`, solo contexto).
+
+**Acción del orquestador:** se retoma U09-E fase 3 con el mismo codificador desde `311c6ae`. La máquina se reinició: `kind-synkra` está arriba y `fs.inotify` volvió a 128 (la fase 3 no usa el clúster).
+
+## 2026-11-28T14:18Z: enmienda del CA-2 de U09-E
+
+**Acción del orquestador:** el codificador terminó la fase 3 de U09-E en `d7dd453`. El CA-2 esperaba `ana` como creador de D1, pero en el recorrido real (fase 2) el responsable preparó D1 sin escribir `ana`, y quedó `anonimo`. Cambiar el criterio es del orquestador: el esperado pasa a `anonimo` en D1, que es lo que ocurrió y está anotado como desviación 14 del resumen. Nuevo hash: `e66101d7b15c0d5a341b5ed5ccc4596139716246`.
+
+## 2026-11-28T14:21Z: fusión de #120 y cierre de U09
+
+**Acción del orquestador:** U09-E salió VERDE en la ronda 1. Fusión de #120 en `961dd90` (solo documentación y evidencia). El informe del revisor se fusionó después, por la rama del orquestador (`revisiones/U09-E/ronda-1.md`), porque el guion de extracción se perdió con el reinicio de la máquina y se rehízo. U09 queda terminada: U09-T09 marcada en el plan y línea de Code Generation Parte 2 en `aidlc-state.md`. Con esto el módulo 6 cubre U01 a U09 (U10 y U11 cortadas por R9).

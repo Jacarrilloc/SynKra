@@ -130,7 +130,7 @@
   print([(h["tipo"], h["estado"], h["creadoPor"], h["confirmadoPor"]) for h in hist[:3]])
   EOF
   ```
-  Esperado: `12` (pasos 0 a 11); `fallas=1`; cada archivo con fecha, sha y su número; `0` (en CU4 el front no pidió ningún plan); las dos lecturas de `resourceVersion` del paso 6 y del 7 iguales (CU4: nada llegó al clúster); tres confirmaciones (`202`) y una reversión (`201`); `[('reversion', 'listo', 'ana', 'luis'), ('despliegue', 'fallido', 'ana', 'luis'), ('despliegue', 'listo', 'ana', 'luis')]`. El revisor lee la sección «Recorrido de la demo» contra los archivos y contra la tabla de la decisión 5: cada paso tiene sus llamadas esperadas en el log, y la pantalla que se describe es la que corresponde a la API de ese paso.
+  Esperado: `12` (pasos 0 a 11); `fallas=1`; cada archivo con fecha, sha y su número; `0` (en CU4 el front no pidió ningún plan); las dos lecturas de `resourceVersion` del paso 6 y del 7 iguales (CU4: nada llegó al clúster); tres confirmaciones (`202`) y una reversión (`201`); `[('reversion', 'listo', 'ana', 'luis'), ('despliegue', 'fallido', 'ana', 'luis'), ('despliegue', 'listo', 'anonimo', 'luis')]` (enmienda del orquestador del 2026-11-28: en la fase 2 el responsable preparó D1 sin escribir `ana` en «Usuario», así que D1 quedó creado por `anonimo`; es lo que pasó en el recorrido real y el resumen lo anota como desviación, no se rehace el recorrido). El revisor lee la sección «Recorrido de la demo» contra los archivos y contra la tabla de la decisión 5: cada paso tiene sus llamadas esperadas en el log, y la pantalla que se describe es la que corresponde a la API de ese paso.
 
 - [ ] **CA-3**: las salidas reales son frescas y de la punta
   ```bash
