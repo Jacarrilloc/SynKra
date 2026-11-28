@@ -1,0 +1,41 @@
+fecha: 2026-11-28T13:03:31Z
+sha: 6258b57cc196b530cab54f0d42f1b82a2ce23bdf
+nota: tomada justo antes de su propio commit
+maquina: x86_64
+$ kubectl kustomize deploy/overlays/kind | python3 -I scripts/verificar-front.py
+OK front: 3 objetos
+$ bash scripts/verificar-imagenes.sh
+OK versiones: backend 0.1.0, init 1.0.0, front 0.1.0
+ok backend/Dockerfile FROM
+ok backend/Dockerfile FROM
+ok core/Dockerfile FROM
+ok core/Dockerfile FROM
+ok init-descarga/Dockerfile FROM
+ok init-descarga/Dockerfile FROM
+ok front/Dockerfile FROM
+ok front/Dockerfile FROM
+ok localhost:5001/synkra-init-descarga:1.0.0 etiqueta
+ok localhost:5001/synkra-backend:0.1.0 User
+ok localhost:5001/synkra-backend:0.1.0 id-u
+ok localhost:5001/synkra-backend:0.1.0 arquitectura
+ok localhost:5001/synkra-core-ejemplo:2.1.0 User
+ok localhost:5001/synkra-core-ejemplo:2.1.0 id-u
+ok localhost:5001/synkra-core-ejemplo:2.1.0 arquitectura
+ok localhost:5001/synkra-init-descarga:1.0.0 User
+ok localhost:5001/synkra-init-descarga:1.0.0 id-u
+ok localhost:5001/synkra-init-descarga:1.0.0 arquitectura
+ok localhost:5001/synkra-front:0.1.0 User
+ok localhost:5001/synkra-front:0.1.0 id-u
+ok localhost:5001/synkra-front:0.1.0 arquitectura
+ok localhost:5001/synkra-backend:0.1.0 ExposedPorts
+ok localhost:5001/synkra-core-ejemplo:2.1.0 ExposedPorts
+ok localhost:5001/synkra-core-ejemplo:2.1.0 Volumes
+ok localhost:5001/synkra-init-descarga:1.0.0 Entrypoint
+ok localhost:5001/synkra-init-descarga:1.0.0 sin-apk
+ok localhost:5001/synkra-front:0.1.0 ExposedPorts
+ok localhost:5001/synkra-front:0.1.0 ASPNETCORE_HTTP_PORTS
+ok localhost:5001/synkra-front:0.1.0 Entrypoint
+ok localhost:5001/synkra-front:0.1.0 runtime
+ok localhost:5001/synkra-front:0.1.0 sin-sdk
+OK imagenes
+salida=0

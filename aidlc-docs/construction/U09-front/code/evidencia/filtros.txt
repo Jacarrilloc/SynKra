@@ -1,0 +1,112 @@
+fecha: 2026-11-28T13:03:20Z
+sha: 6258b57cc196b530cab54f0d42f1b82a2ce23bdf
+nota: tomada justo antes de su propio commit
+maquina: x86_64
+$ scripts/dotnet-docker.sh test front.Tests --filter CatalogoTest --logger "trx;LogFileName=CatalogoTest.trx" --results-directory front.Tests/TestResults; echo "salida=$?"
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Synkra.Front -> /src/front/bin/Debug/net10.0/Synkra.Front.dll
+  Synkra.Front.Tests -> /src/front.Tests/bin/Debug/net10.0/Synkra.Front.Tests.dll
+Test run for /src/front.Tests/bin/Debug/net10.0/Synkra.Front.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /src/front.Tests/TestResults/CatalogoTest.trx
+
+Passed!  - Failed:     0, Passed:    25, Skipped:     0, Total:    25, Duration: 363 ms - Synkra.Front.Tests.dll (net10.0)
+salida=0
+$ python3 -I bitacoras/U09-A-evidencia/trx.py front.Tests/TestResults/CatalogoTest.trx
+total=25 executed=25 passed=25 failed=0 notExecuted=0
+CampoDesconocidoEnPluginDaRespuestaInvalida
+CoreInexistenteDaElErrorDeLaApi
+CoresConListaVaciaDevuelveListaVacia
+CoresLeeNombreVersionesEImagen
+PluginsConEtiquetaEscapaClaveYValor
+PluginsConEtiquetaPideLaConsulta
+PluginsEscapaElCore
+PluginsLeeTodosLosCamposConEtiquetas
+CoreSinPluginsMuestraAviso
+EnlaceDeSubidaPorCore
+ErrorAlLeerCoresMuestraCodigoYMensaje
+ErrorEnLosPluginsDeUnCoreNoEscondeLosDemas
+EtiquetasSeOrdenanPorClave
+MuestraCadaCoreConSusVersionesEImagenes
+MuestraLosPluginsDeCadaCoreConSusEtiquetas
+NoFiltraNiComparaVersiones
+SinCoresMuestraAviso
+SoloLlamaALecturasDelCatalogo
+ArchivoPorEncimaDelTopeMuestraUnErrorYNoLlamaALaApi
+ConflictoMuestraElCodigoDeLaApi
+DescriptorInvalidoMuestraElMotivo
+EtiquetasSeMandanTalCual
+SinArchivoElBotonEstaDeshabilitado
+SinEtiquetasNoSeMandaLaParte
+SubirMandaElJarYMuestraElPlugin
+$ scripts/dotnet-docker.sh test front.Tests --filter DesplegarTest --logger "trx;LogFileName=DesplegarTest.trx" --results-directory front.Tests/TestResults; echo "salida=$?"
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Synkra.Front -> /src/front/bin/Debug/net10.0/Synkra.Front.dll
+  Synkra.Front.Tests -> /src/front.Tests/bin/Debug/net10.0/Synkra.Front.Tests.dll
+Test run for /src/front.Tests/bin/Debug/net10.0/Synkra.Front.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /src/front.Tests/TestResults/DesplegarTest.trx
+
+Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 1 s - Synkra.Front.Tests.dll (net10.0)
+salida=0
+$ python3 -I bitacoras/U09-A-evidencia/trx.py front.Tests/TestResults/DesplegarTest.trx
+total=21 executed=21 passed=21 failed=0 notExecuted=0
+CambiarElPaisDescartaElPlan
+CambiarLaSeleccionDescartaElPlan
+CargaPaisesYCoresDeLaApi
+ConVeredictoAprobadoPrepararSeHabilitaYConfirmarNo
+ConVeredictoRechazadoLosBotonesEstanDeshabilitados
+ConfirmarLlamaALaConfirmacionDelPlanYEnlazaAlDetalle
+ElPaisNoEntraEnLaVerificacion
+ElegirCoreYVersionVerificaSinPlugins
+ErrorAlConfirmarSeMuestraYDescartaElPlan
+ErrorAlPrepararSeMuestraYNoHayPlan
+FiltroPorEtiquetaPideLaConsultaALaApi
+MarcarUnPluginVuelveAVerificarConLaSeleccion
+NoFiltraNiComparaVersiones
+PrepararCreaElPlanYMuestraResumenYCambios
+RespuestaViejaNoPisaLaNueva
+SinClicNoHayConfirmacion
+SinPaisPrepararSigueDeshabilitado
+UnFiltroQueOcultaUnPluginMarcadoLoDesmarcaYVuelveAVerificar
+UnFiltroSinIgualMandaLaClaveConValorVacio
+UnPlanQueLlegaTrasCambiarLaSeleccionNoSeMuestra
+VerificacionConErrorDeshabilitaLosBotones
+$ scripts/dotnet-docker.sh test front.Tests --filter DetalleTest --logger "trx;LogFileName=DetalleTest.trx" --results-directory front.Tests/TestResults; echo "salida=$?"
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Synkra.Front -> /src/front/bin/Debug/net10.0/Synkra.Front.dll
+  Synkra.Front.Tests -> /src/front.Tests/bin/Debug/net10.0/Synkra.Front.Tests.dll
+Test run for /src/front.Tests/bin/Debug/net10.0/Synkra.Front.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /src/front.Tests/TestResults/DetalleTest.trx
+
+Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 427 ms - Synkra.Front.Tests.dll (net10.0)
+salida=0
+$ python3 -I bitacoras/U09-A-evidencia/trx.py front.Tests/TestResults/DetalleTest.trx
+total=21 executed=21 passed=21 failed=0 notExecuted=0
+ActualizarVuelveALeer
+CadaRenglonEnlazaAlDetalleYAVolver
+DespliegueFallidoMuestraElContexto
+DespliegueInexistenteMuestraElErrorYNoPideHistorial
+DespliegueMuestraSusCamposYSusPlugins
+DespliegueSinContextoNoMuestraLaSeccion
+ErrorDelHistorialDejaVerElDespliegue
+FallidoSinContextoNoMuestraLaSeccion
+FechasSeMuestranEnUtcYNulaComoGuion
+HistorialDeUnPaisSinDespliegueAbierto
+HistorialEscapaElPais
+MuestraElHistorialDelPaisDelDespliegue
+SoloHaceLecturas
+VeredictoSeMuestraTalCual
+AbrirLaPaginaSoloLee
+CancelarNoLlamaANada
+ConfirmarLaVueltaConErrorLoMuestra
+ConfirmarLaVueltaEstaDeshabilitadoSinPlan
+LaVueltaSoloSeConfirmaDespuesDeConfirmar
+OrigenNoListoMuestraElErrorDeLaApi
+PrepararLaVueltaCreaElPlanDeReversion
+$ grep -rniE "semver|compatib" front/ --exclude-dir=bin --exclude-dir=obj | grep -vE "(\bstring |\bbool |\.)(Core)?Compatible\b" | grep -vE ">[^<>]*[Cc]ompatib[^<>]*</(th|td|span|label|caption|h[1-6])>"; echo "resto=$?"
+resto=1

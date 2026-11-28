@@ -1,0 +1,147 @@
+fecha: 2026-11-28T13:03:16Z
+sha: 6258b57cc196b530cab54f0d42f1b82a2ce23bdf
+nota: tomada justo antes de su propio commit
+maquina: x86_64
+$ scripts/dotnet-docker.sh test front.Tests --logger "trx;LogFileName=todo.trx" --results-directory front.Tests/TestResults; echo "salida=$?"
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Synkra.Front -> /src/front/bin/Debug/net10.0/Synkra.Front.dll
+  Synkra.Front.Tests -> /src/front.Tests/bin/Debug/net10.0/Synkra.Front.Tests.dll
+Test run for /src/front.Tests/bin/Debug/net10.0/Synkra.Front.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /src/front.Tests/TestResults/todo.trx
+
+Passed!  - Failed:     0, Passed:   117, Skipped:     0, Total:   117, Duration: 1 s - Synkra.Front.Tests.dll (net10.0)
+salida=0
+$ python3 -I bitacoras/U09-A-evidencia/trx.py front.Tests/TestResults/todo.trx
+total=117 executed=117 passed=117 failed=0 notExecuted=0
+CampoDesconocidoEnPluginDaRespuestaInvalida
+CoreInexistenteDaElErrorDeLaApi
+CoresConListaVaciaDevuelveListaVacia
+CoresLeeNombreVersionesEImagen
+PluginsConEtiquetaEscapaClaveYValor
+PluginsConEtiquetaPideLaConsulta
+PluginsEscapaElCore
+PluginsLeeTodosLosCamposConEtiquetas
+ConfirmarPideLaRutaDelPlanSinCuerpo
+ConfirmarVencidoDaElErrorDeLaApi
+CrearPlanEnviaElPaisYElUsuarioYLeeElPlan
+CrearPlanRechazadoDaLosDetallesDeLaApi
+EscrituraSinConexionDaApiNoDisponible
+RevertirPideLaRutaDelOrigenSinCuerpo
+SinUsuarioNoMandaLaCabecera
+SubidaConDescriptorInvalidoDaElMotivo
+SubirPluginEscapaElCore
+SubirPluginMandaArchivoYEtiquetas
+SubirPluginSinEtiquetasNoMandaLaParte
+UsuarioEnBlancoNoMandaLaCabecera
+UsuarioSeMandaTalCual
+VerificarConSeleccionInvalidaDaLosDetalles
+VerificarEnviaLaSeleccionYLeeElVeredicto
+VerificarRechazadaTraeMotivosYAlternativas
+CampoDesconocidoEnLaRespuestaDaRespuestaInvalida
+CancelacionPedidaSePropagaSinEnvolver
+ConfiguracionConEsquemaAjenoNoArranca
+ConfiguracionConUrlRelativaNoArranca
+ConfiguracionConUrlValidaTerminaEnBarra
+ConfiguracionSinUrlNoArranca
+DespliegueFallidoTraeVeredictoYContexto
+DespliegueListoNoTraeContexto
+Error404DaCodigoYMensajeDeLaApi
+Error422DaLosDetallesConCampoYMotivo
+ErrorSinCuerpoDeLaApiDaRespuestaInvalida
+FalloDeConexionDaApiNoDisponible
+HistorialEscapaElPais
+HistorialPideLaRutaDelPaisYLeeTipoOrigenYFechas
+LaUrlBaseConPrefijoSeRespeta
+PideConAcceptJson
+TiempoAgotadoDaApiNoDisponible
+VistaGeneralConListaVaciaDevuelveListaVacia
+VistaGeneralLeeLosDosPaisesConTodosSusCampos
+ConUrlMalaNoArranca
+ConUrlValidaArrancaYSirveLaVistaGeneral
+CoreSinPluginsMuestraAviso
+EnlaceDeSubidaPorCore
+ErrorAlLeerCoresMuestraCodigoYMensaje
+ErrorEnLosPluginsDeUnCoreNoEscondeLosDemas
+EtiquetasSeOrdenanPorClave
+MuestraCadaCoreConSusVersionesEImagenes
+MuestraLosPluginsDeCadaCoreConSusEtiquetas
+NoFiltraNiComparaVersiones
+SinCoresMuestraAviso
+SoloLlamaALecturasDelCatalogo
+CambiarElPaisDescartaElPlan
+CambiarLaSeleccionDescartaElPlan
+CargaPaisesYCoresDeLaApi
+ConVeredictoAprobadoPrepararSeHabilitaYConfirmarNo
+ConVeredictoRechazadoLosBotonesEstanDeshabilitados
+ConfirmarLlamaALaConfirmacionDelPlanYEnlazaAlDetalle
+ElPaisNoEntraEnLaVerificacion
+ElegirCoreYVersionVerificaSinPlugins
+ErrorAlConfirmarSeMuestraYDescartaElPlan
+ErrorAlPrepararSeMuestraYNoHayPlan
+FiltroPorEtiquetaPideLaConsultaALaApi
+MarcarUnPluginVuelveAVerificarConLaSeleccion
+NoFiltraNiComparaVersiones
+PrepararCreaElPlanYMuestraResumenYCambios
+RespuestaViejaNoPisaLaNueva
+SinClicNoHayConfirmacion
+SinPaisPrepararSigueDeshabilitado
+UnFiltroQueOcultaUnPluginMarcadoLoDesmarcaYVuelveAVerificar
+UnFiltroSinIgualMandaLaClaveConValorVacio
+UnPlanQueLlegaTrasCambiarLaSeleccionNoSeMuestra
+VerificacionConErrorDeshabilitaLosBotones
+ActualizarVuelveALeer
+CadaRenglonEnlazaAlDetalleYAVolver
+DespliegueFallidoMuestraElContexto
+DespliegueInexistenteMuestraElErrorYNoPideHistorial
+DespliegueMuestraSusCamposYSusPlugins
+DespliegueSinContextoNoMuestraLaSeccion
+ErrorDelHistorialDejaVerElDespliegue
+FallidoSinContextoNoMuestraLaSeccion
+FechasSeMuestranEnUtcYNulaComoGuion
+HistorialDeUnPaisSinDespliegueAbierto
+HistorialEscapaElPais
+MuestraElHistorialDelPaisDelDespliegue
+SoloHaceLecturas
+VeredictoSeMuestraTalCual
+MenuEnlazaLasTresPantallas
+AbrirLaPaginaSoloLee
+CancelarNoLlamaANada
+ConfirmarLaVueltaConErrorLoMuestra
+ConfirmarLaVueltaEstaDeshabilitadoSinPlan
+LaVueltaSoloSeConfirmaDespuesDeConfirmar
+OrigenNoListoMuestraElErrorDeLaApi
+PrepararLaVueltaCreaElPlanDeReversion
+ArchivoPorEncimaDelTopeMuestraUnErrorYNoLlamaALaApi
+ConflictoMuestraElCodigoDeLaApi
+DescriptorInvalidoMuestraElMotivo
+EtiquetasSeMandanTalCual
+SinArchivoElBotonEstaDeshabilitado
+SinEtiquetasNoSeMandaLaParte
+SubirMandaElJarYMuestraElPlugin
+ApiNoDisponibleMuestraElCodigoDelFront
+ErrorConDetallesMuestraCampoYMotivo
+ErrorDeLaApiMuestraCodigoYMensaje
+MuestraUnRenglonPorPaisConLosDatosDeLaApi
+PaisEnlazaASuHistorial
+PaisInconsistenteMuestraInconsistente
+PaisQueNoConcuerdaMuestraNo
+PaisSinDespliegueMuestraGuiones
+PaisSinLecturaMuestraNoDisponibleYNoSeSabe
+SinPaisesMuestraAviso
+SoloLlamaAGetApiPaises
+UltimoDespliegueEnlazaAlDetalle
+$ python3 -I bitacoras/U09-E-evidencia/conteo.py front.Tests/TestResults/todo.trx
+   8 ApiSynkraCatalogoTest
+  16 ApiSynkraEscriturasTest
+  19 ApiSynkraTest
+   2 ArranqueTest
+  10 CatalogoTest
+  21 DesplegarTest
+  14 DetalleTest
+   1 MenuTest
+   7 ReversionDetalleTest
+   7 SubidaCatalogoTest
+  12 VistaGeneralTest
+ 117 total
