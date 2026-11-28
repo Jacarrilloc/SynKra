@@ -1170,3 +1170,7 @@ Se despacha el codificador de la ronda 2.
 ## 2026-11-28T14:18Z: enmienda del CA-2 de U09-E
 
 **Acción del orquestador:** el codificador terminó la fase 3 de U09-E en `d7dd453`. El CA-2 esperaba `ana` como creador de D1, pero en el recorrido real (fase 2) el responsable preparó D1 sin escribir `ana`, y quedó `anonimo`. Cambiar el criterio es del orquestador: el esperado pasa a `anonimo` en D1, que es lo que ocurrió y está anotado como desviación 14 del resumen. Nuevo hash: `e66101d7b15c0d5a341b5ed5ccc4596139716246`.
+
+## 2026-11-28T14:21Z: fusión de #120 y cierre de U09
+
+**Acción del orquestador:** U09-E salió VERDE en la ronda 1. Fusión de #120 en `961dd90` (solo documentación y evidencia). El informe del revisor se fusionó después, por la rama del orquestador (`revisiones/U09-E/ronda-1.md`), porque el guion de extracción se perdió con el reinicio de la máquina y se rehízo. U09 queda terminada: U09-T09 marcada en el plan y línea de Code Generation Parte 2 en `aidlc-state.md`. Con esto el módulo 6 cubre U01 a U09 (U10 y U11 cortadas por R9).

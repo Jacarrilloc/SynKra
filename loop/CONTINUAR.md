@@ -2,7 +2,7 @@
 
 > Pega este archivo completo al abrir una sesión nueva. Responde en español.
 > Lo mantiene al día el orquestador después de cada hito (ver «Puntos de continuidad»).
-> **14:16 UTC: David retoma; U09-E fase 3 terminada en `d7dd453`; CA-2 enmendado (hash `e66101d`); **revisor `sonnet` ronda 1 en vuelo**. Después: fusión, cierre de U09 y reinstalar `kind-synkra` desde `~/Projects/Master/SynKra` con `main` (pedido de David, 14:17 UTC).** Antes: **PAUSA 2026-11-28 13:11 UTC (08:11 en Bogotá), sesión de David** (`/home/casdav/Projects/Master/SynKra`, x86_64). David pidió pausar para terminar desde la universidad. **No hay ningún agente corriendo.** Todo está en GitHub.
+> **14:16 UTC: David retoma; U09-E fase 3 terminada en `d7dd453`; CA-2 enmendado (hash `e66101d`); ronda 1 **VERDE**, **fusionada en #120** (`961dd90`). **U09 TERMINADA.** Siguiente: reinstalar `kind-synkra` desde `~/Projects/Master/SynKra` con `main` (pedido de David, 14:17 UTC).** Antes: **PAUSA 2026-11-28 13:11 UTC (08:11 en Bogotá), sesión de David** (`/home/casdav/Projects/Master/SynKra`, x86_64). David pidió pausar para terminar desde la universidad. **No hay ningún agente corriendo.** Todo está en GitHub.
 > Antes (05:21 UTC) David retomó tras la sesión de Julian y siguió en su máquina.
 > **Punto de retomar:** el commit de este archivo en `orq/U05-U02-tareas` (`git log -1 --format=%h -- loop/CONTINUAR.md`).
 
@@ -27,7 +27,7 @@ El clúster `kind-synkra` quedó arriba en la máquina de David con el kubeconfi
 - Retomó desde el punto de David (`6994ff1`/`ab090d0`). U08 corre en la **máquina de Julian**: tiene `kind` v0.33 y `kubectl` v1.37 (aarch64). Julian subió `fs.inotify.max_user_instances` a 512 y `max_user_watches` a 524288 (05:09 UTC; vuelve al valor anterior si reinicia: entonces repetir `sudo sysctl fs.inotify.max_user_instances=512 fs.inotify.max_user_watches=524288`).
 - **Colección de Postman** del backend en el **PR #109** (`m6r/postman`, abierto): colección v2.1, entorno local y de `kind`, README; 112 tests en verde contra el backend real sin clúster.
 - Tareas escritas (agrupadas, en `tareas/`): U08-A, U08-B, U09-A. En redacción: U08-C y U08-D.
-- `CANDIDATAS.md` llega hasta **C-148**. La siguiente libre es **C-149**.
+- `CANDIDATAS.md` llega hasta **C-149**. La siguiente libre es **C-150**.
 
 ## Plan para acelerar (aprobado por Julian el 2026-11-28 a las 00:19 UTC, sigue vigente)
 

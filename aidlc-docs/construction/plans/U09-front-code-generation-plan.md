@@ -45,7 +45,7 @@ Raíz del proyecto. Crea `front/` (Blazor Server, .NET 8) y `front.Tests/`, y a�
   `deploy/base/front/`: Deployment, Service `synkra-front:8080` y la entrada en el `kustomization.yaml`.
   **Criterio:** `kubectl kustomize deploy/overlays/kind | kubeconform -strict -summary` sin errores y `make install` deja `synkra-front` `Running`. · H-26
 
-- [ ] **U09-T09 · Recorrido de la demo y resumen**
+- [x] **U09-T09 · Recorrido de la demo y resumen**
   **Criterio:** `aidlc-docs/construction/U09-front/code/summary.md` registra el recorrido de CU2, CU4 y CU5 en `https://synkra.local` junto al log de la API, paso por paso, y la salida de `dotnet test`. · H-25
 
 ## Trazabilidad
