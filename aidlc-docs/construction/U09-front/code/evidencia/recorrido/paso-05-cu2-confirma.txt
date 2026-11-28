@@ -1,0 +1,39 @@
+fecha: 2026-11-28T12:47:53Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 05 cu2-confirma
+VC=2.1.0 (versión del core, de core/build.gradle.kts)
+
+## log del front (System.Net.Http.HttpClient.ApiSynkra), desde 2026-11-28T12:45:37.947340257Z
+      Sending HTTP request POST http://synkra-backend.synkra.svc:8080/api/despliegues/6/confirmacion
+      Received HTTP response headers after 224.2645ms - 202
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/despliegues/6
+      Received HTTP response headers after 2.8388ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises/pe/despliegues
+      Received HTTP response headers after 1.6919ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/despliegues/6
+      Received HTTP response headers after 1.5494ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises/pe/despliegues
+      Received HTTP response headers after 1.0198ms - 200
+
+## llamadas (MÉTODO ruta código; las rutas con consulta pueden salir redactadas como ?*)
+POST /api/despliegues/6/confirmacion 202
+GET /api/despliegues/6 200
+GET /api/paises/pe/despliegues 200
+GET /api/despliegues/6 200
+GET /api/paises/pe/despliegues 200
+
+## API: GET /api/paises
+[{"pais":"co","lectura":"leido","concuerda":true,"ultimoDespliegueId":5},{"pais":"pe","lectura":"leido","concuerda":true,"ultimoDespliegueId":6}]
+
+## API: GET /api/paises/pe/despliegues
+[{"id":6,"tipo":"despliegue","origenId":null,"estado":"listo","versionCore":"2.1.0","plugins":["kyc-pe 1.3.0"],"creadoPor":"anonimo","confirmadoPor":"luis"}]
+
+## kubectl: synkra-pe
+imagen: localhost:5001/synkra-core-ejemplo:2.1.0@sha256:a7b22c290bff6eed482303efc0efdb6448063ebb317805301e9f48835b182e76 localhost:5001/synkra-init-descarga:1.0.0
+pods:
+NAME                           READY   STATUS    RESTARTS   AGE   IP            NODE            NOMINATED NODE   READINESS GATES
+synkra-core-8486bc48d4-qhzgq   1/1     Running   0          54s   10.244.1.10   synkra-worker   <none>           <none>
+resourceVersion Deployment/synkra-core
+11973
+resourceVersion ConfigMap/synkra-core-config
+11915

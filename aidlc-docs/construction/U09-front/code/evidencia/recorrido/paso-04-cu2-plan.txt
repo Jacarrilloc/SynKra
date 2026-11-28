@@ -1,0 +1,24 @@
+fecha: 2026-11-28T12:45:37Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 04 cu2-plan
+VC=2.1.0 (versión del core, de core/build.gradle.kts)
+
+## log del front (System.Net.Http.HttpClient.ApiSynkra), desde 2026-11-28T12:45:30.675015716Z
+
+## llamadas (MÉTODO ruta código; las rutas con consulta pueden salir redactadas como ?*)
+(ninguna)
+
+## API: GET /api/paises
+[{"pais":"co","lectura":"leido","concuerda":true,"ultimoDespliegueId":5},{"pais":"pe","lectura":"vacio","concuerda":true,"ultimoDespliegueId":null}]
+
+## API: GET /api/paises/pe/despliegues
+[]
+
+## kubectl: synkra-pe
+imagen: no hay
+pods:
+no hay pods
+resourceVersion Deployment/synkra-core
+no hay
+resourceVersion ConfigMap/synkra-core-config
+no hay
