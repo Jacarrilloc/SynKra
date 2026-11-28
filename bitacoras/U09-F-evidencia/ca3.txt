@@ -1,0 +1,7 @@
+$ git diff --name-only 4dabc35...HEAD | grep -vE ...; echo fuera=$?
+fuera=1
+(y lo preparado para el commit:)
+GUIA.md
+bitacoras/U09-F-evidencia/ca1.txt
+bitacoras/U09-F-evidencia/ca2.txt
+bitacoras/U09-F-evidencia/nombres.sh
