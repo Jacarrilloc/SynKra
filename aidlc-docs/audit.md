@@ -1178,3 +1178,9 @@ Se despacha el codificador de la ronda 2.
 ## 2026-11-28T14:29Z: reinstalación desde `main` y tarea U09-F
 
 **Acción del orquestador:** por pedido de David (14:17:41Z, «Mejor desde main actualizado»), `kind-synkra` se reinstaló desde `~/Projects/Master/SynKra` con `main` `4dabc35`: `make install` en 1m42s con `OK limite: 6`, y `./scripts/e2e-api.sh` en 3m56s con `OK e2e`. Se probaron los comandos del archivo `COMANDOS-SUSTENTACION.md` de David contra ese clúster. Se escribe U09-F (el front en `GUIA.md`, C-146), hash `687cec386eb35ff53ac843df1da395b049912c35`.
+
+## 2026-11-28T14:32Z: fusión de #122 (U09-F)
+
+**Acción del orquestador:** U09-F salió VERDE en la ronda 1. Fusión de #122 en `9935efe` (solo `GUIA.md` y su bitácora). La guía ya documenta el front. Con esto no queda ninguna tarea del módulo 6 en curso.
+
+**Input del usuario (14:31:10Z):** "Con toro agente modifica los comandos para la terminal, para que funcionen en la mia correctamnte y las demas observaciones que realizaste" (archivo propio del responsable, fuera del repositorio; lo corrige un ayudante y se le entrega).
