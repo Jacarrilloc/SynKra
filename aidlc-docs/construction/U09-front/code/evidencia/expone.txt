@@ -1,5 +1,5 @@
-fecha: 2026-11-28T13:05:55Z
-sha: 93444b908f66b5ef5b1ed255ad803af5f451a8e6
+fecha: 2026-11-28T13:08:40Z
+sha: 1e01bf97e9cbc471e22cada4435d8e9de10a4f1d
 nota: tomada justo antes de su propio commit
 maquina: x86_64
 $ git log -1 --format=%h -- front front.Tests deploy scripts

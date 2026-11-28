@@ -42,4 +42,6 @@ for d in sys.stdin.read().split('\n---\n'):
     grep -E '^\| C-[0-9]+ \|' "$f" | grep -E '\| [^|]*U09-[A-E][^|]*, ronda [0-9][^|]*\|'
   done
 } > "$E/candidatas.txt" 2>&1
+# Sin nombres de personas ni el login en aidlc-docs: se sustituyen en las tres salidas (lo demas es literal).
+sed -i -E 's#/home/[A-Za-z0-9_-]+/#$HOME/#g; s#(from )[A-Za-z0-9-]+/#\1#; s/de David/del responsable del proyecto/g; s/David/el responsable/g; s/Julian/el revisor/g' "$E/expone.txt" "$E/tareas.txt" "$E/candidatas.txt"
 echo listo
