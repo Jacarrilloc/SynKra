@@ -1,5 +1,5 @@
-fecha: 2026-11-28T13:03:20Z
-sha: 6258b57cc196b530cab54f0d42f1b82a2ce23bdf
+fecha: 2026-11-28T14:17:15Z
+sha: 311c6aea6730b42a5441f2333f13f17bc4d341d7
 nota: tomada justo antes de su propio commit
 maquina: x86_64
 $ scripts/dotnet-docker.sh test front.Tests --filter CatalogoTest --logger "trx;LogFileName=CatalogoTest.trx" --results-directory front.Tests/TestResults; echo "salida=$?"
@@ -11,7 +11,7 @@ Test run for /src/front.Tests/bin/Debug/net10.0/Synkra.Front.Tests.dll (.NETCore
 A total of 1 test files matched the specified pattern.
 Results File: /src/front.Tests/TestResults/CatalogoTest.trx
 
-Passed!  - Failed:     0, Passed:    25, Skipped:     0, Total:    25, Duration: 363 ms - Synkra.Front.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    25, Skipped:     0, Total:    25, Duration: 379 ms - Synkra.Front.Tests.dll (net10.0)
 salida=0
 $ python3 -I bitacoras/U09-A-evidencia/trx.py front.Tests/TestResults/CatalogoTest.trx
 total=25 executed=25 passed=25 failed=0 notExecuted=0
@@ -83,7 +83,7 @@ Test run for /src/front.Tests/bin/Debug/net10.0/Synkra.Front.Tests.dll (.NETCore
 A total of 1 test files matched the specified pattern.
 Results File: /src/front.Tests/TestResults/DetalleTest.trx
 
-Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 427 ms - Synkra.Front.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 431 ms - Synkra.Front.Tests.dll (net10.0)
 salida=0
 $ python3 -I bitacoras/U09-A-evidencia/trx.py front.Tests/TestResults/DetalleTest.trx
 total=21 executed=21 passed=21 failed=0 notExecuted=0

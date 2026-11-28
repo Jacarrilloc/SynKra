@@ -544,9 +544,9 @@ $ python3 -I bitacoras/U09-E-evidencia/conteo.py front.Tests/TestResults/todo.tr
 Los tres filtros del plan y el `grep` de U09-T06 corrido después de compilar (`evidencia/filtros.txt`):
 
 ```
-Passed!  - Failed:     0, Passed:    25, Skipped:     0, Total:    25, Duration: 363 ms - Synkra.Front.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    25, Skipped:     0, Total:    25, Duration: 379 ms - Synkra.Front.Tests.dll (net10.0)
 Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 1 s - Synkra.Front.Tests.dll (net10.0)
-Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 427 ms - Synkra.Front.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:    21, Skipped:     0, Total:    21, Duration: 431 ms - Synkra.Front.Tests.dll (net10.0)
 resto=1
 ```
 
