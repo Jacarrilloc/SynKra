@@ -1,0 +1,47 @@
+fecha: 2026-11-28T14:17:55Z
+sha: dbed731b4579a2e2c9bf0bb253b765b31d27c868
+$ bash bitacoras/U09-E-evidencia/ca3.sh (la corrida fresca de CA-3 es evidencia/pruebas.txt)
+6
+2
+candidatas.txt
+contexto-d2.txt
+expone.txt
+filtros.txt
+pruebas.txt
+recorrido
+tareas.txt
+verificadores.txt
+==> aidlc-docs/construction/U09-front/code/evidencia/candidatas.txt <==
+fecha: 2026-11-28T14:17:34Z
+sha: 311c6aea6730b42a5441f2333f13f17bc4d341d7
+nota: tomada justo antes de su propio commit
+
+==> aidlc-docs/construction/U09-front/code/evidencia/contexto-d2.txt <==
+fecha: 2026-11-28T13:05:00Z
+sha: 93444b908f66b5ef5b1ed255ad803af5f451a8e6
+$ curl -s --resolve synkra.local:443:127.0.0.1 --cacert .tls/tls.crt https://synkra.local/api/despliegues/7 | jq -c ".contexto | {logCore, eventos}"
+
+==> aidlc-docs/construction/U09-front/code/evidencia/expone.txt <==
+fecha: 2026-11-28T14:17:33Z
+sha: 311c6aea6730b42a5441f2333f13f17bc4d341d7
+nota: tomada justo antes de su propio commit
+
+==> aidlc-docs/construction/U09-front/code/evidencia/filtros.txt <==
+fecha: 2026-11-28T14:17:15Z
+sha: 311c6aea6730b42a5441f2333f13f17bc4d341d7
+nota: tomada justo antes de su propio commit
+
+==> aidlc-docs/construction/U09-front/code/evidencia/pruebas.txt <==
+fecha: 2026-11-28T14:17:10Z
+sha: 311c6aea6730b42a5441f2333f13f17bc4d341d7
+nota: tomada justo antes de su propio commit
+
+==> aidlc-docs/construction/U09-front/code/evidencia/tareas.txt <==
+fecha: 2026-11-28T14:17:33Z
+sha: 311c6aea6730b42a5441f2333f13f17bc4d341d7
+nota: tomada justo antes de su propio commit
+
+==> aidlc-docs/construction/U09-front/code/evidencia/verificadores.txt <==
+fecha: 2026-11-28T14:17:26Z
+sha: 311c6aea6730b42a5441f2333f13f17bc4d341d7
+nota: tomada justo antes de su propio commit

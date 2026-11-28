@@ -1,0 +1,4 @@
+fecha: 2026-11-28T14:17:55Z
+sha: dbed731b4579a2e2c9bf0bb253b765b31d27c868
+$ bash bitacoras/U09-E-evidencia/ca6.sh
+fin
