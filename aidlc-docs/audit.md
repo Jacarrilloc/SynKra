@@ -1174,3 +1174,7 @@ Se despacha el codificador de la ronda 2.
 ## 2026-11-28T14:21Z: fusión de #120 y cierre de U09
 
 **Acción del orquestador:** U09-E salió VERDE en la ronda 1. Fusión de #120 en `961dd90` (solo documentación y evidencia). El informe del revisor se fusionó después, por la rama del orquestador (`revisiones/U09-E/ronda-1.md`), porque el guion de extracción se perdió con el reinicio de la máquina y se rehízo. U09 queda terminada: U09-T09 marcada en el plan y línea de Code Generation Parte 2 en `aidlc-state.md`. Con esto el módulo 6 cubre U01 a U09 (U10 y U11 cortadas por R9).
+
+## 2026-11-28T14:29Z: reinstalación desde `main` y tarea U09-F
+
+**Acción del orquestador:** por pedido de David (14:17:41Z, «Mejor desde main actualizado»), `kind-synkra` se reinstaló desde `~/Projects/Master/SynKra` con `main` `4dabc35`: `make install` en 1m42s con `OK limite: 6`, y `./scripts/e2e-api.sh` en 3m56s con `OK e2e`. Se probaron los comandos del archivo `COMANDOS-SUSTENTACION.md` de David contra ese clúster. Se escribe U09-F (el front en `GUIA.md`, C-146), hash `687cec386eb35ff53ac843df1da395b049912c35`.
