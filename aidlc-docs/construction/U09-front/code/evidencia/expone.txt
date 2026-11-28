@@ -1,0 +1,82 @@
+fecha: 2026-11-28T13:05:55Z
+sha: 93444b908f66b5ef5b1ed255ad803af5f451a8e6
+nota: tomada justo antes de su propio commit
+maquina: x86_64
+$ git log -1 --format=%h -- front front.Tests deploy scripts
+ec6108e
+$ git ls-files front | grep -v '^front/wwwroot/'
+front/.dockerignore
+front/.gitignore
+front/Api/ApiSynkra.Catalogo.cs
+front/Api/ApiSynkra.Escrituras.cs
+front/Api/ApiSynkra.cs
+front/Api/CodigosFront.cs
+front/Api/ConfiguracionApi.cs
+front/Api/ErrorApiSynkraException.cs
+front/Api/Modelos.cs
+front/Api/ModelosCatalogo.cs
+front/Api/ModelosDespliegue.cs
+front/Components/App.razor
+front/Components/Layout/MainLayout.razor
+front/Components/Layout/NavMenu.razor
+front/Components/Pages/Catalogo.razor
+front/Components/Pages/Desplegar.razor
+front/Components/Pages/Detalle.razor
+front/Components/Pages/Reversion.razor
+front/Components/Pages/SubirPlugin.razor
+front/Components/Pages/VistaGeneral.razor
+front/Components/Routes.razor
+front/Components/_Imports.razor
+front/Dockerfile
+front/Program.cs
+front/Synkra.Front.csproj
+front/appsettings.json
+$ grep -rhn '@page' front/Components/Pages
+1:@page "/despliegues/{Id:long}"
+2:@page "/paises/{Pais}"
+1:@page "/despliegues/{Id:long}/volver"
+1:@page "/catalogo/{Core}/subir"
+1:@page "/"
+1:@page "/desplegar"
+1:@page "/catalogo"
+$ grep -n 'public Task' front/Api/ApiSynkra*.cs
+front/Api/ApiSynkra.Catalogo.cs:5:    public Task<IReadOnlyList<CoreRegistrado>> CoresAsync(CancellationToken ct = default)
+front/Api/ApiSynkra.Catalogo.cs:8:    public Task<IReadOnlyList<PluginRegistrado>> PluginsAsync(string core, CancellationToken ct = default)
+front/Api/ApiSynkra.Catalogo.cs:11:    public Task<IReadOnlyList<PluginRegistrado>> PluginsConEtiquetaAsync(string core, string clave, string valor, CancellationToken ct = default)
+front/Api/ApiSynkra.cs:25:    public Task<IReadOnlyList<VistaPais>> VistaGeneralAsync(CancellationToken ct = default)
+front/Api/ApiSynkra.cs:28:    public Task<IReadOnlyList<ResumenDespliegue>> HistorialAsync(string pais, CancellationToken ct = default)
+front/Api/ApiSynkra.cs:31:    public Task<Despliegue> DespliegueAsync(long id, CancellationToken ct = default)
+front/Api/ApiSynkra.Escrituras.cs:11:    public Task<Veredicto> VerificarAsync(SeleccionVerificacion seleccion, CancellationToken ct = default)
+front/Api/ApiSynkra.Escrituras.cs:14:    public Task<PlanDespliegue> CrearPlanAsync(SolicitudPlan solicitud, string? usuario, CancellationToken ct = default)
+front/Api/ApiSynkra.Escrituras.cs:17:    public Task<Confirmacion> ConfirmarAsync(long planId, string? usuario, CancellationToken ct = default)
+front/Api/ApiSynkra.Escrituras.cs:20:    public Task<PlanDespliegue> RevertirAsync(long origenId, string? usuario, CancellationToken ct = default)
+front/Api/ApiSynkra.Escrituras.cs:23:    public Task<PluginRegistrado> SubirPluginAsync(string core, Stream jar, string nombreArchivo, string? etiquetas, CancellationToken ct = default)
+$ docker image inspect localhost:5001/synkra-front:0.1.0 (RepoTags, Config.User, Config.ExposedPorts, Config.Entrypoint)
+RepoTags=[localhost:5001/synkra-front:0.1.0]
+User=10001:10001
+ExposedPorts=map[8080/tcp:{}]
+Entrypoint=[dotnet Synkra.Front.dll]
+$ kubectl kustomize deploy/overlays/kind (objetos de synkra-front: kind namespace name)
+Service synkra synkra-front
+Deployment synkra synkra-front
+Ingress synkra synkra-front
+$ ls front.Tests
+ApiSynkraCatalogoTest.cs
+ApiSynkraEscriturasTest.cs
+ApiSynkraTest.cs
+ArranqueTest.cs
+CatalogoTest.cs
+DesplegarTest.cs
+DetalleTest.cs
+Fixtures
+ManejadorHttpSimulado.cs
+MenuTest.cs
+ReversionDetalleTest.cs
+SubidaCatalogoTest.cs
+Synkra.Front.Tests.csproj
+TestResults
+VistaGeneralTest.cs
+bin
+obj
+$ uname -m
+x86_64

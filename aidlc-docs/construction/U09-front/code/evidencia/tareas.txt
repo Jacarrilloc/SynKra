@@ -1,0 +1,48 @@
+fecha: 2026-11-28T13:05:55Z
+sha: 93444b908f66b5ef5b1ed255ad803af5f451a8e6
+nota: tomada justo antes de su propio commit
+maquina: x86_64
+$ git log --merges --oneline | grep U09
+70b7af1 Merge pull request #119 from Jacarrilloc/m6r/U09-D
+66cb961 Merge remote-tracking branch 'origin/main' into m6r/U09-D
+72949f7 Merge remote-tracking branch 'origin/main' into m6r/U09-D
+5e00878 Merge pull request #115 from Jacarrilloc/m6r/U09-C
+00c54ef Merge pull request #114 from Jacarrilloc/m6r/U09-B
+0910a09 Merge pull request #110 from Jacarrilloc/m6r/U09-A
+$ gh pr list --state merged --limit 200 | grep U09
+119	U09-D: imagen del front y su manifiesto en kind	m6r/U09-D	MERGED	2026-11-28T10:52:58Z
+118	Loop: cierre de U07 y U08, tareas de U08 y U09, candidatas C-128 a C-146	orq/U05-U02-tareas	MERGED	2026-11-28T10:01:30Z
+115	U09-C: pantalla Desplegar, subida de plugin y vuelta atrás	m6r/U09-C	MERGED	2026-11-28T08:00:37Z
+114	U09-B: pantallas Catálogo y Detalle	m6r/U09-B	MERGED	2026-11-28T07:12:33Z
+110	U09-A: proyecto Blazor, cliente de la API y Vista general	m6r/U09-A	MERGED	2026-11-28T05:33:37Z
+$ ls revisiones/U09-A | grep -v respuesta
+ronda-1.md
+ronda-2.md
+ronda-3.md
+ronda-4.md
+$ grep -m1 '^VEREDICTO' revisiones/U09-A/ronda-1.md
+VEREDICTO: NO-VERDE
+$ grep -m1 '^VEREDICTO' revisiones/U09-A/ronda-2.md
+VEREDICTO: NO-VERDE
+$ grep -m1 '^VEREDICTO' revisiones/U09-A/ronda-3.md
+VEREDICTO: NO-VERDE
+$ grep -m1 '^VEREDICTO' revisiones/U09-A/ronda-4.md
+VEREDICTO: VERDE
+$ ls revisiones/U09-B | grep -v respuesta
+ronda-1.md
+$ grep -m1 '^VEREDICTO' revisiones/U09-B/ronda-1.md
+VEREDICTO: VERDE
+$ ls revisiones/U09-C | grep -v respuesta
+ronda-1.md
+ronda-2.md
+$ grep -m1 '^VEREDICTO' revisiones/U09-C/ronda-1.md
+VEREDICTO: NO-VERDE
+$ grep -m1 '^VEREDICTO' revisiones/U09-C/ronda-2.md
+VEREDICTO: VERDE
+$ ls revisiones/U09-D | grep -v respuesta
+ronda-1.md
+ronda-2.md
+$ grep -m1 '^VEREDICTO' revisiones/U09-D/ronda-1.md
+VEREDICTO: NO-VERDE
+$ grep -m1 '^VEREDICTO' revisiones/U09-D/ronda-2.md
+VEREDICTO: VERDE
