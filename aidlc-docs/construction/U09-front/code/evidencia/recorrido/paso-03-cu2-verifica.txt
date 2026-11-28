@@ -1,0 +1,53 @@
+fecha: 2026-11-28T12:45:30Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 03 cu2-verifica
+VC=2.1.0 (versión del core, de core/build.gradle.kts)
+
+## log del front (System.Net.Http.HttpClient.ApiSynkra), desde 2026-11-28T12:43:12.950052978Z
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises
+      Received HTTP response headers after 15.721ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/cores
+      Received HTTP response headers after 2.149ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/cores/synkra-core/plugins
+      Received HTTP response headers after 3.0727ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises
+      Received HTTP response headers after 12.3609ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/cores
+      Received HTTP response headers after 1.8011ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/cores/synkra-core/plugins
+      Received HTTP response headers after 3.7115ms - 200
+      Sending HTTP request POST http://synkra-backend.synkra.svc:8080/api/verificaciones
+      Received HTTP response headers after 7.3422ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/cores/synkra-core/plugins?*
+      Received HTTP response headers after 3.3897ms - 200
+      Sending HTTP request POST http://synkra-backend.synkra.svc:8080/api/verificaciones
+      Received HTTP response headers after 5.5411ms - 200
+      Sending HTTP request POST http://synkra-backend.synkra.svc:8080/api/despliegues
+      Received HTTP response headers after 196.5553ms - 201
+
+## llamadas (MÉTODO ruta código; las rutas con consulta pueden salir redactadas como ?*)
+GET /api/paises 200
+GET /api/cores 200
+GET /api/cores/synkra-core/plugins 200
+GET /api/paises 200
+GET /api/cores 200
+GET /api/cores/synkra-core/plugins 200
+POST /api/verificaciones 200
+GET /api/cores/synkra-core/plugins?* 200
+POST /api/verificaciones 200
+POST /api/despliegues 201
+
+## API: GET /api/paises
+[{"pais":"co","lectura":"leido","concuerda":true,"ultimoDespliegueId":5},{"pais":"pe","lectura":"vacio","concuerda":true,"ultimoDespliegueId":null}]
+
+## API: GET /api/paises/pe/despliegues
+[]
+
+## kubectl: synkra-pe
+imagen: no hay
+pods:
+no hay pods
+resourceVersion Deployment/synkra-core
+no hay
+resourceVersion ConfigMap/synkra-core-config
+no hay

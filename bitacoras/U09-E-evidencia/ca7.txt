@@ -1,0 +1,6 @@
+fecha: 2026-11-28T14:18:11Z
+$ bash bitacoras/U09-E-evidencia/ca7.sh (sha impreso = padre del commit de este archivo)
+5704788
+0
+fuera=1
+0

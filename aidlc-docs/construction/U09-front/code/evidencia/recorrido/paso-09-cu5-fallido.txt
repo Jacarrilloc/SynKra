@@ -1,0 +1,58 @@
+fecha: 2026-11-28T12:56:47Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 09 cu5-fallido
+VC=2.1.0 (versión del core, de core/build.gradle.kts)
+
+## log del front (System.Net.Http.HttpClient.ApiSynkra), desde 2026-11-28T12:52:11.392665199Z
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/despliegues/7
+      Received HTTP response headers after 3.1534ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises/pe/despliegues
+      Received HTTP response headers after 1.2039ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises
+      Received HTTP response headers after 14.6144ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/despliegues/7
+      Received HTTP response headers after 1.4306ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises/pe/despliegues
+      Received HTTP response headers after 1.3464ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/despliegues/7
+      Received HTTP response headers after 1.3796ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises/pe/despliegues
+      Received HTTP response headers after 0.9759ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/despliegues/7
+      Received HTTP response headers after 3.1107ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises/pe/despliegues
+      Received HTTP response headers after 0.9605ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises
+      Received HTTP response headers after 16.8952ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises
+      Received HTTP response headers after 33.9116ms - 200
+
+## llamadas (MÉTODO ruta código; las rutas con consulta pueden salir redactadas como ?*)
+GET /api/despliegues/7 200
+GET /api/paises/pe/despliegues 200
+GET /api/paises 200
+GET /api/despliegues/7 200
+GET /api/paises/pe/despliegues 200
+GET /api/despliegues/7 200
+GET /api/paises/pe/despliegues 200
+GET /api/despliegues/7 200
+GET /api/paises/pe/despliegues 200
+GET /api/paises 200
+GET /api/paises 200
+
+## API: GET /api/paises
+[{"pais":"co","lectura":"leido","concuerda":true,"ultimoDespliegueId":5},{"pais":"pe","lectura":"leido","concuerda":false,"ultimoDespliegueId":6}]
+
+## API: GET /api/paises/pe/despliegues
+[{"id":7,"tipo":"despliegue","origenId":null,"estado":"fallido","versionCore":"3.0.0","plugins":["kyc-pe 2.0.0"],"creadoPor":"ana","confirmadoPor":"luis"},{"id":6,"tipo":"despliegue","origenId":null,"estado":"listo","versionCore":"2.1.0","plugins":["kyc-pe 1.3.0"],"creadoPor":"anonimo","confirmadoPor":"luis"}]
+
+## kubectl: synkra-pe
+imagen: localhost:5001/synkra-init-descarga:1.0.0 localhost:5001/synkra-core-ejemplo:2.1.0@sha256:a7b22c290bff6eed482303efc0efdb6448063ebb317805301e9f48835b182e76
+pods:
+NAME                           READY   STATUS             RESTARTS      AGE     IP            NODE            NOMINATED NODE   READINESS GATES
+synkra-core-55597859bd-spb7v   0/1     CrashLoopBackOff   5 (85s ago)   5m18s   10.244.1.11   synkra-worker   <none>           <none>
+synkra-core-8486bc48d4-qhzgq   1/1     Running            0             9m48s   10.244.1.10   synkra-worker   <none>           <none>
+resourceVersion Deployment/synkra-core
+12406
+resourceVersion ConfigMap/synkra-core-config
+12393

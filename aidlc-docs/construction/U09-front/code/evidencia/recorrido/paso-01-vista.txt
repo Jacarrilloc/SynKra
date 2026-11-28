@@ -1,0 +1,53 @@
+fecha: 2026-11-28T12:42:32Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 01 vista
+VC=2.1.0 (versión del core, de core/build.gradle.kts)
+
+## log del front (System.Net.Http.HttpClient.ApiSynkra), desde 2026-11-28T10:59:48.032571136Z
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises
+      Received HTTP response headers after 20.8644ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises
+      Received HTTP response headers after 13.7774ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises
+      Received HTTP response headers after 45.8583ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/cores
+      Received HTTP response headers after 6.9124ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/cores/synkra-core/plugins
+      Received HTTP response headers after 4.1484ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises
+      Received HTTP response headers after 19.7887ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/cores
+      Received HTTP response headers after 1.8486ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/cores
+      Received HTTP response headers after 2.0849ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/cores/synkra-core/plugins
+      Received HTTP response headers after 3.0893ms - 200
+      Sending HTTP request GET http://synkra-backend.synkra.svc:8080/api/paises
+      Received HTTP response headers after 12.6222ms - 200
+
+## llamadas (MÉTODO ruta código; las rutas con consulta pueden salir redactadas como ?*)
+GET /api/paises 200
+GET /api/paises 200
+GET /api/paises 200
+GET /api/cores 200
+GET /api/cores/synkra-core/plugins 200
+GET /api/paises 200
+GET /api/cores 200
+GET /api/cores 200
+GET /api/cores/synkra-core/plugins 200
+GET /api/paises 200
+
+## API: GET /api/paises
+[{"pais":"co","lectura":"leido","concuerda":true,"ultimoDespliegueId":5},{"pais":"pe","lectura":"vacio","concuerda":true,"ultimoDespliegueId":null}]
+
+## API: GET /api/paises/pe/despliegues
+[]
+
+## kubectl: synkra-pe
+imagen: no hay
+pods:
+no hay pods
+resourceVersion Deployment/synkra-core
+no hay
+resourceVersion ConfigMap/synkra-core-config
+no hay

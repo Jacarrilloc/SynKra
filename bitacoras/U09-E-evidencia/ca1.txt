@@ -1,0 +1,43 @@
+fecha: 2026-11-28T14:17:54Z
+sha: dbed731b4579a2e2c9bf0bb253b765b31d27c868
+$ bash bitacoras/U09-E-evidencia/ca1.sh
+existe
+10:## Qué expone
+104:## Cómo se prueba
+113:## Recorrido de la demo
+517:## Salidas reales
+566:## Desviaciones del diseño
+586:## Trazabilidad
+600:## Tareas
+612:## Candidatas abiertas
+635:## Cifras y su fuente
+Qué expone 1
+Cómo se prueba 1
+Recorrido de la demo 1
+Salidas reales 1
+Desviaciones del diseño 1
+Trazabilidad 1
+Tareas 1
+Candidatas abiertas 1
+Cifras y su fuente 1
+H-25 8
+H-26 2
+H-28 2
+C-133 4
+C-134 3
+C-135 4
+U09-T01 3
+U09-T02 3
+U09-T03 4
+U09-T04 2
+U09-T05 5
+U09-T06 6
+U09-T07 2
+U09-T08 3
+U09-T09 2
+.NET 10 1
+HttpMessageHandler 1
+coreCompatible 1
+reversión 1
+Internal.Assets 1
+kubeconform 1
