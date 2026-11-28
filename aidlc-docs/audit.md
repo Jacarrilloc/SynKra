@@ -1154,3 +1154,9 @@ Se despacha el codificador de la ronda 2.
 ## 2026-11-28T11:01Z: U09-E fase 1 hecha; la fase 2 espera a David
 
 **Acción del orquestador:** el codificador de U09-E dejó `paso.sh` y `recorrido.md`, recreó `kind-synkra` desde su worktree, corrió la preparación (e2e en verde) y el paso 0. La fase 2 (recorrido en el navegador) necesita una persona: se le pide a David al despertar, con la línea de `/etc/hosts` y el certificado documentados en `recorrido.md`.
+
+## 2026-11-28T13:10:09Z: David pausa para terminar desde la universidad
+
+**Input del usuario:** "Podemos pausar?? neceesito salir a a univarsidad y ya lo terminaremos allá"
+
+**Acción del orquestador:** se detuvo al codificador de U09-E en la fase 3; su trabajo sin terminar se commiteó y subió en `m6r/U09-E` (`311c6ae`). `loop/CONTINUAR.md` dice cómo retomar. No hay agentes corriendo.
