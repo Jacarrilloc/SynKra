@@ -1,0 +1,78 @@
+fecha: 2026-11-28T13:06:12Z
+sha: 93444b908f66b5ef5b1ed255ad803af5f451a8e6
+$ bash bitacoras/U09-E-evidencia/ca2.sh
+12
+fallas=1
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-00-inicio.txt <==
+fecha: 2026-11-28T10:59:48Z
+sha: 70b7af12b525485a1ae9c0a4a78025e0b9de827d
+paso: 00 inicio
+
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-01-vista.txt <==
+fecha: 2026-11-28T12:42:32Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 01 vista
+
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-02-catalogo.txt <==
+fecha: 2026-11-28T12:43:12Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 02 catalogo
+
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-03-cu2-verifica.txt <==
+fecha: 2026-11-28T12:45:30Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 03 cu2-verifica
+
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-04-cu2-plan.txt <==
+fecha: 2026-11-28T12:45:37Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 04 cu2-plan
+
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-05-cu2-confirma.txt <==
+fecha: 2026-11-28T12:47:53Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 05 cu2-confirma
+
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-06-cu2-listo.txt <==
+fecha: 2026-11-28T12:49:26Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 06 cu2-listo
+
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-07-cu4-rechazo.txt <==
+fecha: 2026-11-28T12:50:25Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 07 cu4-rechazo
+
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-08-cu5-fallo.txt <==
+fecha: 2026-11-28T12:52:11Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 08 cu5-fallo
+
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-09-cu5-fallido.txt <==
+fecha: 2026-11-28T12:56:47Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 09 cu5-fallido
+
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-10-cu5-vuelta.txt <==
+fecha: 2026-11-28T12:58:39Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 10 cu5-vuelta
+
+==> aidlc-docs/construction/U09-front/code/evidencia/recorrido/paso-11-cu5-listo.txt <==
+fecha: 2026-11-28T12:59:56Z
+sha: de878960d11ffa32a30a44b3428ea9716e0d6b4c
+paso: 11 cu5-listo
+0
+resourceVersion Deployment/synkra-core
+11973
+resourceVersion ConfigMap/synkra-core-config
+11915
+resourceVersion Deployment/synkra-core
+11973
+resourceVersion ConfigMap/synkra-core-config
+11915
+POST /api/despliegues/6/confirmacion 202
+POST /api/despliegues/7/confirmacion 202
+POST /api/despliegues/6/reversion 201
+POST /api/despliegues/8/confirmacion 202
+[('reversion', 'listo', 'ana', 'luis'), ('despliegue', 'fallido', 'ana', 'luis'), ('despliegue', 'listo', 'anonimo', 'luis')]
